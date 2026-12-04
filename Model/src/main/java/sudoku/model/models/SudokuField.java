@@ -15,26 +15,41 @@ import java.util.List;
 public class SudokuField implements Serializable, Cloneable, Comparable<SudokuField> {
     private int value;
     private List<PropertyChangeListener> listeners;
+    // True if field is part of the initial puzzle and should no be changed by the user
+    // private boolean isFixed; 
 
     public SudokuField(int value) {
         this.value = value;
         this.listeners = new ArrayList<>();
+        //this.isFixed = false;
     }
 
     public SudokuField() {
         this.value = 0;
         this.listeners = new ArrayList<>();
+        //this.isFixed = false;
     }
 
     public int getValue() {
         return value;
     }
 
+    // public boolean getIsFixed() {
+    //     return isFixed;
+    // }
+
     public void setValue(int newVal) {
+        // if (isFixed) {
+        // throw new InvalidFieldChangeException("Cannot change the value of a fixed board hint field.");
+        //}
         int oldVal = this.value;
         this.value = newVal;
         firePropertyChange("value-changed", oldVal, newVal);
     }
+
+    // public void setIsFixed() {
+    //     this.isFixed = true;
+    // }
 
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         this.listeners.add(listener);

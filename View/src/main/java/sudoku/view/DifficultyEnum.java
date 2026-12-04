@@ -55,6 +55,6 @@ public enum DifficultyEnum {
                 fieldsCleared++;
             }
         }
-
+        // sudokuBoard.setGeneratedNumbersAsFixed();
     }
 }

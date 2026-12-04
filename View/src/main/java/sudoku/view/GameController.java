@@ -107,6 +107,9 @@ public class GameController implements Initializable {
         // Don't show 0s in the text fields (initially)
         String initialValue = sudokuField.getValue() == 0 ? "" : String.valueOf(sudokuField.getValue());
         TextField textField = new TextField(initialValue);
+        // if(sudokuField.getIsFixed()) {
+        //     textField.setEditable(false);
+        // }
         textField.setStyle("-fx-alignment: center; -fx-font-weight: bold;");
         textField.setPrefSize(textFieldPixelSize, textFieldPixelSize);
 

@@ -13,6 +13,8 @@ import sudoku.model.exceptions.FillingBoardSudokuException;
 import sudoku.model.models.SudokuBoard;
 import sudoku.model.solver.BacktrackingSudokuSolver;
 
+import java.util.List;
+
 public class FileSudokuBoardDaoTest {
     // Directory path for testing
     private static final String TEST_DIRECTORY = "test_dir";
@@ -70,4 +72,27 @@ public class FileSudokuBoardDaoTest {
 
     }
 
+    /*
+     * Ken's Testing for COMP 3350 - Assignment Q#4 Testiing & Build State (Automated Testing Required)
+     * Tests whether the file exists in the directory within the File System
+     */
+    @Test 
+    public void testNames() throws Exception {
+        // Arrange: 
+
+        // Creatre a directory in the File system to store the SudokuBoard files in
+        try (Dao<SudokuBoard> dao = SudokuBoardDaoFactory.createSudokuBoardDao(TEST_DIRECTORY)) {
+            // Add a temporary file to the temporary TEST_DIRECTORY
+            File tempFile = File.createTempFile("test_board", "", new File(TEST_DIRECTORY));
+
+            // Act: Retrieves all names of files in the directory using the FileSudokuBoardDao.names() method
+            List<String> fileBoardNames = dao.names();
+
+            // Assert: That the temporary file does exist in the directory
+            assertTrue(fileBoardNames.contains(tempFile.getName()));
+
+        } catch (Exception e) {
+            Assertions.fail("Exception thrown while retrieving files from: " + TEST_DIRECTORY + " " +  e.getStackTrace());
+        }
+    }
 }
